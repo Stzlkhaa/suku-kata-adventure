@@ -1,51 +1,94 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suku Kata Adventure — Demo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b3696">
+<title>Suku Kata Adventure</title>
 <style>
-:root{--ink:#2c1955;--purple:#59369a;--lav:#eee7ff;--gold:#ffcf4b;--mint:#dff7e9}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f5f0ff;color:var(--ink)}
-header{background:linear-gradient(120deg,#241044,#56318f);color:white;padding:18px 16px 16px}
-.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:20px;font-weight:850}.pill{background:#3c2867;border-radius:99px;padding:7px 11px;font-size:12px}
-.stats{display:flex;gap:10px;margin-top:14px}.stat{background:#493078;border-radius:14px;padding:10px 13px;flex:1}.stat b{display:block;color:#ffdf6b;font-size:20px}
-nav{display:flex;gap:7px;padding:10px;background:#e9e0ff;position:sticky;top:0;z-index:2}
-button{border:0;border-radius:12px;padding:12px 14px;background:var(--purple);color:white;font-weight:750;font-size:14px;cursor:pointer}
-nav button{flex:1;background:#fff;color:var(--ink);padding:10px 5px}nav button.active{background:var(--purple);color:white}
-main{padding:18px 14px 36px}.panel{max-width:760px;margin:auto}.card{background:white;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 18px #39216c12}
-h1{font-size:25px;margin:4px 0 8px}h2{font-size:20px;margin:0 0 12px}.muted{color:#786a91;font-size:14px}.world{background:linear-gradient(130deg,#dff7e9,#c9eddb);border-radius:18px;padding:16px;margin:12px 0}
-.path{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px}.node{width:160px;border:3px solid #fff;border-radius:18px;padding:12px;text-align:center;background:#ffcf4b;color:#38215f;font-weight:850;box-shadow:0 4px 0 #d8a92d}.node.lock{background:#e5e0ed;color:#81768f;box-shadow:none}.node.done{background:#8edab2;box-shadow:0 4px 0 #5db486}
-.progress{height:9px;background:#d9cbed;border-radius:9px;overflow:hidden}.progress span{display:block;width:40%;height:100%;background:#36ad7b}
-.tiles{display:flex;justify-content:center;gap:12px;margin:16px 0}.tile{background:#fff;border:2px solid #bda8eb;color:#4a287f;border-radius:15px;padding:15px 23px;font-size:22px;font-weight:850}
-.answer{min-height:62px;border:2px dashed #bca8df;border-radius:15px;background:#faf8ff;display:grid;place-items:center;font-weight:800;font-size:20px;padding:12px}
-.actions{display:flex;gap:9px}.actions button{flex:1}.secondary{background:#ebe4f7;color:#4a3271}
-.notice{border-radius:13px;padding:12px;background:#e0f7e9;color:#176440;font-weight:700;margin:12px 0}.notice.bad{background:#fff0dc;color:#875000}
-.rank{display:flex;align-items:center;gap:12px;padding:13px;border-radius:14px;background:#faf8ff;margin:8px 0}.rank strong{margin-left:auto}
-.result{text-align:center;background:linear-gradient(145deg,#fff8db,#f0e8ff);padding:24px;border-radius:22px}.big{font-size:38px}.stars{font-size:30px;color:#d99b00;letter-spacing:5px}
-footer{text-align:center;color:#827596;font-size:12px;padding:18px}
-@media(min-width:600px){main{padding-top:26px}.brand{font-size:23px}}
+:root{--ink:#2d2054;--purple:#5b3696;--lav:#eee8ff;--pink:#ffdaeb;--green:#dff7e9;--gold:#ffd85a;--muted:#766b91}
+*{box-sizing:border-box}body{margin:0;background:#f5f1ff;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#35165f,#7045ad);color:white;padding:18px 18px 20px;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #25123a33}
+.wrap{max-width:850px;margin:auto}.brand{font-size:23px;font-weight:850;display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;background:#ffffff22;padding:7px 11px;border-radius:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#ffffff20;border-radius:17px;padding:11px 14px}.stat b{display:block;color:var(--gold);font-size:23px}.stat small{font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;background:#e9e1ff;position:sticky;top:125px;z-index:4}.navbtn{border:0;border-radius:15px;padding:12px 3px;background:white;color:var(--ink);font-weight:750;font-size:14px}.navbtn.active{background:var(--purple);color:white}
+main{max-width:850px;margin:auto;padding:20px 16px 50px}.panel{background:white;border-radius:24px;padding:20px;margin:12px 0;box-shadow:0 8px 28px #39205b0d}.hidden{display:none!important}h1{font-size:27px;margin:5px 0 8px}h2{font-size:21px;margin:0 0 10px}.muted{color:var(--muted)}button{font:inherit;cursor:pointer}.primary,.secondary,.choice,.tile{border:0;border-radius:14px;padding:13px 16px;font-weight:750}.primary{background:var(--purple);color:white}.secondary{background:#eee8f8;color:var(--ink)}.world{border:2px solid #e9e1fa;border-radius:20px;padding:15px;margin:14px 0;background:linear-gradient(120deg,#fff,#faf7ff)}.world h2{display:flex;justify-content:space-between}.path{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 0}.level{width:55px;height:55px;border-radius:50%;border:3px solid #c8b8ed;background:#fff;color:var(--purple);font-weight:850}.level.done{background:#dff7e9;border-color:#65bc8d}.level.current{background:var(--purple);color:white;border-color:#a78be2;transform:scale(1.08)}.level:disabled{opacity:.42;cursor:not-allowed}
+.progress{height:10px;background:#e6def5;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#55b88a;width:0%;transition:.25s}.question{padding:18px 15px;border:2px solid #eee8f8;border-radius:20px;text-align:center}.qemoji{font-size:48px;margin:5px}.prompt{font-size:22px;font-weight:800;margin:10px 0 18px}.answer{min-height:62px;border:2px dashed #bca9e5;border-radius:16px;background:#faf8ff;padding:13px;margin:12px 0;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}.choice,.tile{background:#f0eaff;color:#452878;border:2px solid #c9b6ed;font-size:20px;min-width:76px}.choice.selected{background:#5b3696;color:white}.feedback{padding:13px;border-radius:14px;margin:12px 0;font-weight:750}.good{background:var(--green);color:#236342}.bad{background:#ffe7e7;color:#913737}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.scorebig{font-size:54px;color:var(--purple);font-weight:900;text-align:center}.stars{text-align:center;font-size:36px}.rankrow{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee}.profile{display:inline-flex;align-items:center;gap:8px;background:#f1ebff;padding:9px 12px;border-radius:14px;margin:5px;border:2px solid transparent}.profile.active{border-color:var(--purple)}input{font:inherit;padding:12px;border:2px solid #d8cbed;border-radius:12px;max-width:100%}.foot{text-align:center;color:#887c9e;font-size:12px;margin-top:28px}
+@media(min-width:650px){nav{top:119px}.navbtn{font-size:16px}main{padding-top:28px}.panel{padding:25px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><div class="brand">🐯 Suku Kata Adventure</div><div class="pill">DEMO WEB</div></div><div class="stats"><div class="stat"><b id="points">120</b><small>⭐ Mata</small></div><div class="stat"><b id="profile">Aiman</b><small>👧 Profil aktif</small></div></div></div></header>
-<nav><button class="active" data-tab="map">🗺️ Peta</button><button data-tab="play">✏️ Main</button><button data-tab="rank">🏆 Ranking</button><button data-tab="score">🎉 Markah</button></nav>
-<main><div class="panel">
-<section id="map" class="screen"><h1>Pengembaraan Saya</h1><p class="muted">Pilih misi dan kumpulkan bintang!</p>
-<div class="world"><h2>🌳 Hutan Suku Kata</h2><div class="muted">Kemajuan dunia</div><div class="progress"><span></span></div><div class="path"><button class="node done" onclick="show('play')">⭐ LEVEL 1<br><small>Misi Suku Kata</small></button><div>⬇️</div><button class="node" onclick="show('play')">⭐ LEVEL 2<br><small>Cabaran Perkataan</small></button><div>⬇️</div><div class="node lock">🔒 LEVEL 3</div></div></div>
-<div class="world" style="background:#e6efff"><h2>🏝️ Pulau Perkataan</h2><p class="muted">Selesaikan Hutan Suku Kata untuk membuka dunia ini.</p>🔒 Dunia terkunci</div>
-<div class="world" style="background:#fce9f0"><h2>🏰 Istana Bahasa</h2><p class="muted">Pengembaraan seterusnya menanti!</p>🔒 Dunia terkunci</div>
+<header><div class="wrap"><div class="brand"><span>🐯 Suku Kata Adventure</span><span class="tag">VERSI PENUH · DEMO</span></div><div class="stats"><div class="stat"><b id="totalPoints">0</b><small>⭐ Mata terkumpul</small></div><div class="stat"><b id="activeName">Aiman</b><small>👧 Profil aktif</small></div></div></div></header>
+<nav class="wrap"><button class="navbtn active" data-tab="map">🗺️ Peta</button><button class="navbtn" data-tab="game">✏️ Main</button><button class="navbtn" data-tab="ranking">🏆 Ranking</button><button class="navbtn" data-tab="scores">🎉 Markah</button></nav>
+<main>
+<section id="map" class="tab">
+<div class="panel"><h1>Selamat datang, <span id="welcomeName">Aiman</span>! 🌟</h1><p class="muted">Terokai dunia suku kata. Selesaikan 5 soalan untuk membuka level seterusnya.</p><button class="primary" onclick="showTab('profiles')">Tukar / tambah profil</button></div>
+<div id="worlds"></div>
 </section>
-<section id="play" class="screen" hidden><h1>Misi Membina Perkataan</h1><p class="muted" id="qcount">Soalan 1 daripada 5 · Drag & Drop</p><div class="progress"><span id="qbar" style="width:20%"></span></div><div class="card" style="text-align:center"><div class="big">👕</div><h2>Susun suku kata untuk membina perkataan.</h2><div class="answer" id="answer">Letak suku kata di sini</div><div class="tiles"><button class="tile" onclick="add('ju')">ju</button><button class="tile" onclick="add('ba')">ba</button></div><div id="feedback"></div><div class="actions"><button class="secondary" onclick="resetAnswer()">Reset</button><button onclick="checkAnswer()">Semak jawapan</button></div></div><p class="muted">Demo interaktif: pilih kad suku kata untuk menyusun jawapan. Level penuh mempunyai 5 soalan.</p></section>
-<section id="rank" class="screen" hidden><h1>🏆 Ranking Pemain</h1><p class="muted">Contoh ranking pada peranti ini.</p><div class="card"><div class="rank">🥇 🦁 <b>Aiman</b><strong>120 ⭐</strong></div><div class="rank">🥈 🐰 <b>Sara</b><strong>105 ⭐</strong></div><div class="rank">🥉 🐻 <b>Adam</b><strong>85 ⭐</strong></div><div class="rank">4️⃣ 🐼 <b>Mia</b><strong>60 ⭐</strong></div></div></section>
-<section id="score" class="screen" hidden><div class="result"><div class="big">🎊 🏆 🎊</div><h1>Tahniah!</h1><p>Kamu berjaya menamatkan misi.</p><div class="stars">⭐⭐⭐</div><h2>5 / 5 jawapan betul</h2><h2>+50 mata</h2><p class="muted">Teruskan pengembaraan dan kumpulkan lebih banyak bintang!</p><button onclick="show('map')">Kembali ke Peta 🗺️</button></div></section>
-</div></main><footer>Suku Kata Adventure · Konsep demo pendidikan · Bukan produk rasmi KPM</footer>
+<section id="game" class="tab hidden">
+<div class="panel"><h1 id="mission">Misi Membina Perkataan</h1><div class="muted" id="qmeta">Soalan 1 daripada 5</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question"><div class="qemoji" id="emoji">👕</div><div class="prompt" id="prompt">Susun suku kata untuk membina perkataan.</div><div class="answer" id="answer">Pilih kad di bawah</div><div class="choices" id="choices"></div><div id="feedback"></div><div class="actions"><button class="secondary" onclick="resetAnswer()">Reset</button><button class="primary" id="checkBtn" onclick="checkAnswer()">Semak jawapan</button><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Soalan seterusnya ➜</button></div></div>
+</div></section>
+<section id="ranking" class="tab hidden"><div class="panel"><h1>🏆 Ranking pemain</h1><p class="muted">Ranking demo ini disimpan pada peranti ini sahaja.</p><div id="ranklist"></div></div></section>
+<section id="scores" class="tab hidden"><div class="panel"><h1>🎉 Rekod pencapaian</h1><div id="scorelist">Belum ada level diselesaikan. Jom mula bermain!</div></div></section>
+<section id="profiles" class="tab hidden"><div class="panel"><h1>👥 Pilih profil pemain</h1><div id="profileList"></div><p><input id="newName" placeholder="Nama pemain" maxlength="18"> <button class="primary" onclick="addProfile()">Tambah profil</button></p><button class="secondary" onclick="showTab('map')">Kembali ke peta</button></div></section>
+<section id="result" class="tab hidden"><div class="panel"><h1 style="text-align:center">Level selesai!</h1><div class="stars" id="starText">⭐⭐⭐</div><div class="scorebig" id="finalScore">100</div><p style="text-align:center" id="resultText">Hebat!</p><div class="actions"><button class="secondary" onclick="showTab('map')">Kembali ke peta</button><button class="primary" onclick="startLevel(nextLevelWorld,nextLevelNum)">Main level seterusnya ➜</button></div></div></section>
+<div class="foot">Suku Kata Adventure · Bahan demo pendidikan · Bukan aplikasi rasmi KPM</div>
+</main>
 <script>
-let chosen=[],points=120;
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-function render(){document.getElementById('answer').textContent=chosen.length?chosen.join(' - '):'Letak suku kata di sini'}
-function add(x){if(chosen.length<2&&!chosen.includes(x)){chosen.push(x);render();document.getElementById('feedback').innerHTML=''}}
-function resetAnswer(){chosen=[];render();document.getElementById('feedback').innerHTML=''}
-function checkAnswer(){let f=document.getElementById('feedback');if(chosen.join('')==='baju'){f.innerHTML='<div class="notice">🎉 Bagus! Kamu berjaya membina perkataan BAJU.</div>';points+=10;document.getElementById('points').textContent=points}else{f.innerHTML='<div class="notice bad">Cuba lagi. Petunjuk: BA dahulu, kemudian JU.</div>'}}
+const worlds=[
+{name:"🌳 Hutan Suku Kata",levels:[
+[{e:"👕",w:"baju",s:["ba","ju"],t:0},{e:"🐟",w:"ikan",s:["i","kan"],t:1},{e:"🍌",w:"pisang",s:["pi","sang"],t:2},{e:"🐄",w:"lembu",s:["lem","bu"],t:3},{e:"🏠",w:"rumah",s:["ru","mah"],t:4}],
+[{e:"👞",w:"kasut",s:["ka","sut"],t:0},{e:"🐱",w:"kucing",s:["ku","cing"],t:1},{e:"🌸",w:"bunga",s:["bu","nga"],t:2},{e:"🍎",w:"epal",s:["e","pal"],t:3},{e:"🚲",w:"basikal",s:["ba","si","kal"],t:4}],
+[{e:"🐔",w:"ayam",s:["a","yam"],t:0},{e:"🪑",w:"kerusi",s:["ke","ru","si"],t:1},{e:"🦋",w:"rama-rama",s:["ra","ma","ra","ma"],t:2},{e:"📚",w:"buku",s:["bu","ku"],t:3},{e:"🌙",w:"bulan",s:["bu","lan"],t:4}],
+[{e:"🍉",w:"tembikai",s:["tem","bi","kai"],t:0},{e:"🐘",w:"gajah",s:["ga","jah"],t:1},{e:"🧹",w:"penyapu",s:["pe","nya","pu"],t:2},{e:"🧢",w:"topi",s:["to","pi"],t:3},{e:"🌞",w:"matahari",s:["ma","ta","ha","ri"],t:4}],
+[{e:"🦆",w:"itik",s:["i","tik"],t:0},{e:"🧃",w:"minuman",s:["mi","nu","man"],t:1},{e:"🛏️",w:"katil",s:["ka","til"],t:2},{e:"🌺",w:"bunga",s:["bu","nga"],t:3},{e:"🐢",w:"kura-kura",s:["ku","ra","ku","ra"],t:4}]
+]},
+{name:"🏝️ Pulau Perkataan",levels:[
+[{e:"🚗",w:"kereta",s:["ke","re","ta"],t:0},{e:"🍞",w:"roti",s:["ro","ti"],t:1},{e:"🦁",w:"singa",s:["si","nga"],t:2},{e:"🧺",w:"bakul",s:["ba","kul"],t:3},{e:"🦷",w:"gigi",s:["gi","gi"],t:4}],
+[{e:"🪟",w:"tingkap",s:["ting","kap"],t:0},{e:"🐝",w:"lebah",s:["le","bah"],t:1},{e:"🍚",w:"nasi",s:["na","si"],t:2},{e:"🧦",w:"stoking",s:["sto","king"],t:3},{e:"🛶",w:"sampan",s:["sam","pan"],t:4}],
+[{e:"🐇",w:"arnab",s:["ar","nab"],t:0},{e:"🌻",w:"bunga",s:["bu","nga"],t:1},{e:"🍍",w:"nenas",s:["ne","nas"],t:2},{e:"🧸",w:"beruang",s:["be","ru","ang"],t:3},{e:"🪁",w:"wau",s:["wau"],t:4}],
+[{e:"🦀",w:"ketam",s:["ke","tam"],t:0},{e:"🐊",w:"buaya",s:["bu","a","ya"],t:1},{e:"🧼",w:"sabun",s:["sa","bun"],t:2},{e:"🛵",w:" motosikal".trim(),s:["mo","to","si","kal"],t:3},{e:"🥥",w:"kelapa",s:["ke","la","pa"],t:4}],
+[{e:"🦒",w:"zirafah",s:["zi","ra","fah"],t:0},{e:"🧁",w:"kek",s:["kek"],t:1},{e:"🐬",w:"lumba-lumba",s:["lum","ba","lum","ba"],t:2},{e:"🪥",w:"berus",s:["be","rus"],t:3},{e:"🌧️",w:"hujan",s:["hu","jan"],t:4}]
+]},
+{name:"🏰 Istana Bahasa",levels:[
+[{e:"🦜",w:"burung",s:["bu","rung"],t:0},{e:"🧑‍🍳",w:"tukang masak",s:["tu","kang","ma","sak"],t:1},{e:"🌳",w:"pokok",s:["po","kok"],t:2},{e:"🧯",w:"pemadam",s:["pe","ma","dam"],t:3},{e:"🧑‍⚕️",w:"doktor",s:["dok","tor"],t:4}],
+[{e:"🚒",w:"bomba",s:["bom","ba"],t:0},{e:"📮",w:"peti surat",s:["pe","ti","su","rat"],t:1},{e:"🛒",w:"pasar",s:["pa","sar"],t:2},{e:"🪴",w:"tanaman",s:["ta","na","man"],t:3},{e:"🎒",w:"beg sekolah",s:["beg","se","ko","lah"],t:4}],
+[{e:"🏫",w:"sekolah",s:["se","ko","lah"],t:0},{e:"🧑‍🏫",w:"guru",s:["gu","ru"],t:1},{e:"✏️",w:"pensel",s:["pen","sel"],t:2},{e:"📖",w:"membaca",s:["mem","ba","ca"],t:3},{e:"🖍️",w:"warna",s:["war","na"],t:4}],
+[{e:"🌈",w:"pelangi",s:["pe","la","ngi"],t:0},{e:"🌊",w:"lautan",s:["la","u","tan"],t:1},{e:"🧑‍🚀",w:"angkasawan",s:["ang","ka","sa","wan"],t:2},{e:"🏞️",w:"pemandangan",s:["pe","man","da","ngan"],t:3},{e:"🌱",w:"tumbuhan",s:["tum","buh","an"],t:4}],
+[{e:"🦉",w:"burung hantu",s:["bu","rung","han","tu"],t:0},{e:"🪐",w:"angkasa",s:["ang","ka","sa"],t:1},{e:"🧠",w:"minda",s:["min","da"],t:2},{e:"🤝",w:"kerjasama",s:["ker","ja","sa","ma"],t:3},{e:"🌟",w:"cemerlang",s:["ce","mer","lang"],t:4}]
+]}];
+let profiles=JSON.parse(localStorage.getItem("ska_profiles")||'["Aiman"]'),active=localStorage.getItem("ska_active")||profiles[0],progress=JSON.parse(localStorage.getItem("ska_progress")||"{}"),records=JSON.parse(localStorage.getItem("ska_records")||"[]");
+let wi=0,li=0,qi=0,selected=[],locked=false,currentSet=[];
+function key(){return active+"-"+wi+"-"+li}
+function save(){localStorage.setItem("ska_profiles",JSON.stringify(profiles));localStorage.setItem("ska_active",active);localStorage.setItem("ska_progress",JSON.stringify(progress));localStorage.setItem("ska_records",JSON.stringify(records));updateHeader()}
+function updateHeader(){document.getElementById("activeName").textContent=active;document.getElementById("welcomeName").textContent=active;document.getElementById("totalPoints").textContent=Object.entries(progress).filter(([k])=>k.startsWith(active+"-")).reduce((a,[k,v])=>a+v,0)}
+function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="map")renderMap();if(id==="ranking")renderRanking();if(id==="scores")renderScores();if(id==="profiles")renderProfiles();window.scrollTo(0,0)}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderMap(){let out="";worlds.forEach((w,a)=>{out+=`<div class="world"><h2>${w.name}<span class="muted">${a*5+1}–${a*5+5}</span></h2><div class="path">`;w.levels.forEach((_,b)=>{let done=progress[active+"-"+a+"-"+b]!==undefined,open=a===0&&b===0||progress[active+"-"+a+"-"+(b-1)]!==undefined||a>0&&progress[active+"-"+(a-1)+"-4"]!==undefined;out+=`<button class="level ${done?"done":open?"current":""}" ${open?"":"disabled"} onclick="startLevel(${a},${b})">${done?"✓":b+1}</button>`});out+="</div></div>"});document.getElementById("worlds").innerHTML=out;updateHeader()}
+function startLevel(a,b){wi=a;li=b;qi=0;currentSet=worlds[wi].levels[li];showTab("game");loadQuestion()}
+function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
+function loadQuestion(){selected=[];locked=false;let q=currentSet[qi],type=q.t;document.getElementById("mission").textContent=worlds[wi].name+" · Level "+(li+1);document.getElementById("qmeta").textContent=`Soalan ${qi+1} daripada 5 · ${["Drag & Drop","Padanan","Isi Tempat Kosong","Susunan","Objektif"][type]}`;document.getElementById("bar").style.width=(qi/5*100)+"%";document.getElementById("emoji").textContent=q.e;let p=document.getElementById("prompt"),ans=document.getElementById("answer"),ch=document.getElementById("choices");document.getElementById("feedback").innerHTML="";document.getElementById("checkBtn").classList.remove("hidden");document.getElementById("nextBtn").classList.add("hidden");
+let distract=shuffled(["ba","ju","ku","sa","ma","ti","kan","ru","bu","nga","pi","la"]).filter(x=>!q.s.includes(x)).slice(0,2);
+if(type===0){p.textContent="Seret / pilih suku kata mengikut urutan untuk membina perkataan.";ans.textContent="Susunan: —";ch.innerHTML=shuffled([...q.s,...distract]).map(x=>`<button class="choice" onclick="pick('${x}',this)">${x}</button>`).join("")}
+if(type===1){p.textContent="Padankan suku kata untuk membina perkataan yang betul.";ans.textContent="Pilih suku kata yang diperlukan";ch.innerHTML=shuffled(q.s).map(x=>`<button class="choice" onclick="pick('${x}',this)">${x}</button>`).join("")}
+if(type===2){let blank=q.s.map((x,i)=>i===Math.floor(q.s.length/2)?"＿":x).join(" - ");p.textContent="Lengkapkan suku kata yang tertinggal.";ans.textContent=blank;ch.innerHTML=shuffled([q.s[Math.floor(q.s.length/2)],...distract]).map(x=>`<button class="choice" onclick="fill('${x}',this)">${x}</button>`).join("")}
+if(type===3){p.textContent="Susun kad suku kata mengikut urutan yang betul.";ans.textContent="Susunan: —";ch.innerHTML=shuffled(q.s).map(x=>`<button class="choice" onclick="pick('${x}',this)">${x}</button>`).join("")}
+if(type===4){p.textContent="Pilih perkataan yang sepadan dengan gambar.";ans.textContent="Apakah nama gambar ini?";let opts=shuffled([q.w,...shuffled(["baju","ikan","rumah","bunga","kereta","pisang","gajah","kasut","bulan","sekolah"]).filter(x=>x!==q.w).slice(0,3)]);ch.innerHTML=opts.map(x=>`<button class="choice" onclick="chooseWord('${x}',this)">${x}</button>`).join("")}
+}
+function pick(x,el){if(locked)return;selected.push(x);el.disabled=true;el.classList.add("selected");document.getElementById("answer").textContent="Susunan: "+selected.join(" - ")}
+function fill(x,el){if(locked)return;selected=[x];document.querySelectorAll("#choices button").forEach(b=>b.disabled=true);document.getElementById("answer").textContent="Jawapan dipilih: "+x}
+function chooseWord(x,el){if(locked)return;selected=[x];document.querySelectorAll("#choices button").forEach(b=>b.classList.remove("selected"));el.classList.add("selected")}
+function resetAnswer(){if(locked)return;loadQuestion()}
+function checkAnswer(){if(locked)return;let q=currentSet[qi],ok=false;if(q.t===4)ok=selected[0]===q.w;else if(q.t===2)ok=selected[0]===q.s[Math.floor(q.s.length/2)];else ok=selected.join("|")===q.s.join("|");let f=document.getElementById("feedback");if(ok){locked=true;f.innerHTML='<div class="feedback good">🎉 Bagus! Jawapan kamu betul: '+q.w.toUpperCase()+'.</div>';document.getElementById("checkBtn").classList.add("hidden");document.getElementById("nextBtn").classList.remove("hidden")}else{f.innerHTML='<div class="feedback bad">Belum tepat. Cuba lagi! Susun atau pilih jawapan dengan teliti.</div>'}}
+function nextQuestion(){if(qi<4){qi++;loadQuestion()}else finishLevel()}
+function finishLevel(){let pts=100;let k=key();progress[k]=Math.max(progress[k]||0,pts);records.unshift({name:active,world:worlds[wi].name,level:li+1,points:pts,date:new Date().toLocaleDateString("ms-MY")});records=records.slice(0,50);save();nextLevelWorld=wi;nextLevelNum=li+1;if(nextLevelNum>=5){nextLevelWorld=Math.min(wi+1,2);nextLevelNum=0}document.getElementById("finalScore").textContent=pts+" mata";document.getElementById("starText").textContent="⭐⭐⭐";document.getElementById("resultText").textContent="Tahniah "+active+"! Kamu telah menyelesaikan 5 soalan.";showTab("result")}
+let nextLevelWorld=0,nextLevelNum=0;
+function renderRanking(){let scores=profiles.map(n=>({n,p:Object.entries(progress).filter(([k])=>k.startsWith(n+"-")).reduce((a,[k,v])=>a+v,0)})).sort((a,b)=>b.p-a.p);document.getElementById("ranklist").innerHTML=scores.map((x,i)=>`<div class="rankrow"><b>${["🥇","🥈","🥉"][i]||"⭐"} ${x.n}${x.n===active?" (Kamu)":""}</b><b>${x.p} mata</b></div>`).join("")}
+function renderScores(){document.getElementById("scorelist").innerHTML=records.filter(r=>r.name===active).length?records.filter(r=>r.name===active).map(r=>`<div class="rankrow"><span>${r.world} · Level ${r.level}<br><small class="muted">${r.date}</small></span><b>⭐ ${r.points}</b></div>`).join(""):"Belum ada level diselesaikan. Jom mula bermain!"}
+function renderProfiles(){document.getElementById("profileList").innerHTML=profiles.map(n=>`<button class="profile ${n===active?"active":""}" onclick="switchProfile('${n.replace(/'/g,"")}')">${n===active?"✅":"👤"} ${n}</button>`).join("")}
+function switchProfile(n){active=n;save();showTab("map")}
+function addProfile(){let n=document.getElementById("newName").value.trim();if(!n)return;if(!profiles.includes(n))profiles.push(n);active=n;document.getElementById("newName").value="";save();showTab("map")}
+updateHeader();renderMap();
 </script>
 </body></html>
