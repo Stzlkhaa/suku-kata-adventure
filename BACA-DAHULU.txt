@@ -1,0 +1,17 @@
+SUKU KATA ADVENTURE — PAKEJ WEB PREVIEW
+
+Fail:
+- index.html : halaman jualan utama
+- demo.html  : permainan demo yang boleh dimainkan
+
+Aliran:
+1. Buka index.html.
+2. Tekan "Cuba Demo Percuma".
+3. Demo membuka demo.html.
+4. Selepas lima latihan demo selesai, pemain melihat skrin tamat demo dengan pautan kembali ke index.html#harga.
+
+PENTING:
+- Ini pakej preview untuk diuji. Pembayaran sebenar belum disambungkan.
+- Akses pakej RM39/RM79, had profil 2/5, upgrade RM40 dan penyimpanan profil merentas peranti masih memerlukan sistem akaun/backend serta pengesahan pembayaran.
+- Demo sedia ada menyekat level selain level pertama; semak kandungan dan fungsi sebelum jualan sebenar.
+- Untuk GitHub Pages, muat naik index.html dan demo.html ke root repository. Pastikan index.html ialah halaman jualan.
