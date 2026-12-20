@@ -36,6 +36,26 @@ section{padding:72px 0}.section-kicker{text-align:center;color:var(--purple);fon
 .package-note{text-align:center;max-width:850px;margin:22px auto 0;color:#665a78;line-height:1.65}
 @media(max-width:850px){.package-grid{grid-template-columns:1fr;max-width:560px}.package-featured{transform:none}}
 
+
+/* Pricing redesigned as a clear, vertical package journey inspired by the reference */
+.pricing .package-grid{display:flex;flex-direction:column;gap:24px;max-width:720px;margin:36px auto 22px}
+.pricing .package-card{width:100%;text-align:center;align-items:center;border:3px dashed #efb0c4;border-radius:30px;padding:25px 24px 30px;box-shadow:none;background:#fff;gap:8px}
+.pricing .package-card .package-icon{font-size:30px}
+.pricing .package-card .package-label{font-size:12px}
+.pricing .package-card h3{font-size:24px}
+.pricing .package-card p{max-width:520px;margin:4px auto;color:#625875}
+.pricing .package-card .includes{display:none}
+.pricing .package-card .package-price{font-size:32px}
+.pricing .package-card .btn{width:min(100%,520px);min-height:72px;border-radius:30px;border:5px solid #241447;background:#fff;color:#241447;box-shadow:0 8px 0 #241447;font-size:19px;margin-top:8px}
+.pricing .package-card .package-price del{font-size:15px}
+.pricing .package-featured{transform:none;border:4px solid #8c52dc;background:#fbf7ff;padding:28px 24px 32px}
+.pricing .package-featured .btn{background:linear-gradient(110deg,#793be5,#ae4fe9);color:white;border-color:#35145e;box-shadow:0 8px 0 #35145e}
+.pricing .package-premium{border:3px dashed #efb0c4;background:#fff}
+.pricing .package-premium .btn{background:#18bd91;color:#fff;border-color:#087657;box-shadow:0 8px 0 #087657}
+.pricing .package-ribbon{position:static;display:inline-block;margin:0 auto 4px;background:#fff0b8;color:#684b00}
+.package-arrow{font-size:34px;line-height:1;color:#a88ae9;font-weight:900;text-align:center;margin:-13px auto}
+.package-note{max-width:720px;margin:20px auto 0;text-align:center;color:#716780;font-size:13px}
+@media(max-width:480px){.pricing .package-card{padding:22px 16px 26px}.pricing .package-card .btn{min-height:66px;font-size:17px}.pricing .package-card h3{font-size:22px}}
 </style>
 </head>
 <body>
@@ -74,26 +94,25 @@ section{padding:72px 0}.section-kicker{text-align:center;color:var(--purple);fon
   <p class="section-sub">Cuba dahulu secara percuma. Apabila anak sudah seronok meneroka, ibu bapa boleh memilih akses yang lebih luas.</p>
   <div class="package-grid">
    <article class="package-card">
-    <div class="package-icon">🌱</div><div class="package-label">CUBA DAHULU</div>
+    <div class="package-icon">🌱</div><div class="package-label">AKSES PERMULAAN</div>
     <h3>Demo Percuma</h3><div class="package-price">RM0</div>
-    <p>Lima latihan berbeza dalam Level 1 untuk mencuba pengalaman Suku Kata Adventure.</p>
-    <ul class="includes"><li>1 level demo</li><li>5 latihan berbeza</li><li>Selepas tamat, kembali ke halaman pakej</li></ul>
-    <a class="btn light" href="demo.html">🎮 Main Demo Percuma</a>
+    <p>Cuba 5 aktiviti dalam Level 1 untuk kenali cara permainan Suku Kata Adventure.</p>
+    <a class="btn" href="demo.html">🎮 Cuba Demo Percuma</a>
    </article>
+   <div class="package-arrow" aria-hidden="true">↓</div>
    <article class="package-card package-featured">
-    <div class="package-ribbon">HARGA PROMOSI</div><div class="package-icon">⭐</div>
-    <div class="package-label">VERSI BAJET</div><h3>Adventure</h3>
+    <div class="package-ribbon">PILIHAN POPULAR · HARGA PROMOSI</div><div class="package-icon">⭐</div>
+    <div class="package-label">AKSES PEMBELAJARAN DIPERLUAS</div><h3>Adventure</h3>
     <div class="package-price">RM39 <del>RM59</del></div>
-    <p>Untuk keluarga yang mahukan lebih banyak latihan menyeronokkan pada harga yang lebih mampu milik.</p>
-    <ul class="includes"><li>Pelbagai level dan cabaran</li><li>Soalan berubah apabila dimainkan semula</li><li>Laluan mengikut umur dan tahap pembelajaran</li><li>Maksimum 2 profil anak</li><li>Markah dan kemajuan setiap anak berasingan</li></ul>
-    <a class="btn" href="#cara-beli">Pilih Adventure</a>
+    <p>Lebih banyak level dan cabaran untuk anak terus belajar sambil bermain. Sehingga 2 profil anak dengan markah dan kemajuan berasingan.</p>
+    <a class="btn" href="#cara-beli">Dapatkan Pakej Adventure — RM39</a>
    </article>
+   <div class="package-arrow" aria-hidden="true">↓</div>
    <article class="package-card package-premium">
-    <div class="package-icon">👑</div><div class="package-label">PENGALAMAN LENGKAP</div>
+    <div class="package-icon">👑</div><div class="package-label">PENGALAMAN PALING LENGKAP</div>
     <h3>Adventure Supreme</h3><div class="package-price">RM79</div>
-    <p>Untuk keluarga yang mahukan semua level, pengalaman lebih mendalam dan kandungan yang terus berkembang.</p>
-    <ul class="includes"><li>Akses semua level yang tersedia</li><li>Aktiviti lebih pelbagai dan mencabar</li><li>Sistem ganjaran dan pengalaman permainan dipertingkat</li><li>Maksimum 5 profil anak</li><li>Kemas kini level baharu mengikut tahap pembelajaran</li></ul>
-    <a class="btn" href="#cara-beli">Pilih Supreme</a>
+    <p>Akses semua level yang tersedia, aktiviti lebih pelbagai dan sehingga 5 profil anak dengan rekod prestasi individu.</p>
+    <a class="btn" href="#cara-beli">Dapatkan Pakej Supreme — RM79</a>
    </article>
   </div>
   <p class="package-note">Sudah membeli Adventure RM39? Ibu bapa boleh menaik taraf ke Supreme dengan bayaran tambahan RM40 melalui menu Tetapan selepas fungsi pembayaran diaktifkan.</p>
