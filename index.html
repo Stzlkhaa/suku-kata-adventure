@@ -143,12 +143,15 @@ let profiles=JSON.parse(localStorage.getItem("ska_profiles")||'["Aiman"]'),activ
 let wi=0,li=0,qi=0,selected=[],locked=false,currentSet=[];
 
 let avatars=JSON.parse(localStorage.getItem("ska_avatars")||"{}");
-const avatarOptions=["🧒","👧","🧑‍🚀","👩‍🚀","🐯","🐼","🐸","🦊","🐰","🐻","🦄","🐱"];
+if(!avatars["Aiman"]) avatars["Aiman"]="👦";
+if(!avatars["ika"]) avatars["ika"]="👧";
+const avatarOptions=["👦","👧","🧑‍🚀","👩‍🚀","🧒","👨‍🎓","👩‍🎓","🐯","🐼","🐸","🦊","🐰","🐻","🦄","🐱"];
 let chosenAvatar=avatarOptions[0];
 function enterAdventure(){document.getElementById("splash").classList.add("hidden");openProfileGate()}
 function openProfileGate(){renderGateProfiles();renderAvatarPicks();document.getElementById("profileGate").classList.add("show")}
 function closeProfileGate(){document.getElementById("profileGate").classList.remove("show");document.getElementById("splash").classList.remove("hidden")}
-function renderGateProfiles(){const box=document.getElementById("gateProfiles");box.innerHTML=profiles.map(n=>`<button class="profile-choice ${n===active?"selected":""}" onclick="chooseGateProfile(${JSON.stringify(n)})"><span class="profile-avatar">${avatars[n]||"🧒"}</span><small>${n}</small>${n===active?'<small>Profil terakhir</small>':''}</button>`).join("")}
+function renderGateProfiles(){const box=document.getElementById("gateProfiles");box.innerHTML=profiles.map((n,i)=>`<button type="button" class="profile-choice ${n===active?"selected":""}" onclick="chooseGateProfileByIndex(${i})"><span class="profile-avatar">${avatars[n]||"👦"}</span><small>${n}</small>${n===active?'<small>Profil terakhir</small>':''}</button>`).join("")}
+function chooseGateProfileByIndex(i){const n=profiles[i];if(typeof n!=="string")return;chooseGateProfile(n)}
 function renderAvatarPicks(){document.getElementById("avatarPicks").innerHTML=avatarOptions.map(a=>`<button type="button" class="avatar-pick ${a===chosenAvatar?"active":""}" onclick="pickGateAvatar('${a}')">${a}</button>`).join("")}
 function pickGateAvatar(a){chosenAvatar=a;renderAvatarPicks()}
 function chooseGateProfile(n){active=n;save();document.getElementById("profileGate").classList.remove("show");showTab("map")}
