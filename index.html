@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suku Kata Adventure — Demo</title>
+<style>
+:root{--ink:#2c1955;--purple:#59369a;--lav:#eee7ff;--gold:#ffcf4b;--mint:#dff7e9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f5f0ff;color:var(--ink)}
+header{background:linear-gradient(120deg,#241044,#56318f);color:white;padding:18px 16px 16px}
+.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:20px;font-weight:850}.pill{background:#3c2867;border-radius:99px;padding:7px 11px;font-size:12px}
+.stats{display:flex;gap:10px;margin-top:14px}.stat{background:#493078;border-radius:14px;padding:10px 13px;flex:1}.stat b{display:block;color:#ffdf6b;font-size:20px}
+nav{display:flex;gap:7px;padding:10px;background:#e9e0ff;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:12px;padding:12px 14px;background:var(--purple);color:white;font-weight:750;font-size:14px;cursor:pointer}
+nav button{flex:1;background:#fff;color:var(--ink);padding:10px 5px}nav button.active{background:var(--purple);color:white}
+main{padding:18px 14px 36px}.panel{max-width:760px;margin:auto}.card{background:white;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 18px #39216c12}
+h1{font-size:25px;margin:4px 0 8px}h2{font-size:20px;margin:0 0 12px}.muted{color:#786a91;font-size:14px}.world{background:linear-gradient(130deg,#dff7e9,#c9eddb);border-radius:18px;padding:16px;margin:12px 0}
+.path{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px}.node{width:160px;border:3px solid #fff;border-radius:18px;padding:12px;text-align:center;background:#ffcf4b;color:#38215f;font-weight:850;box-shadow:0 4px 0 #d8a92d}.node.lock{background:#e5e0ed;color:#81768f;box-shadow:none}.node.done{background:#8edab2;box-shadow:0 4px 0 #5db486}
+.progress{height:9px;background:#d9cbed;border-radius:9px;overflow:hidden}.progress span{display:block;width:40%;height:100%;background:#36ad7b}
+.tiles{display:flex;justify-content:center;gap:12px;margin:16px 0}.tile{background:#fff;border:2px solid #bda8eb;color:#4a287f;border-radius:15px;padding:15px 23px;font-size:22px;font-weight:850}
+.answer{min-height:62px;border:2px dashed #bca8df;border-radius:15px;background:#faf8ff;display:grid;place-items:center;font-weight:800;font-size:20px;padding:12px}
+.actions{display:flex;gap:9px}.actions button{flex:1}.secondary{background:#ebe4f7;color:#4a3271}
+.notice{border-radius:13px;padding:12px;background:#e0f7e9;color:#176440;font-weight:700;margin:12px 0}.notice.bad{background:#fff0dc;color:#875000}
+.rank{display:flex;align-items:center;gap:12px;padding:13px;border-radius:14px;background:#faf8ff;margin:8px 0}.rank strong{margin-left:auto}
+.result{text-align:center;background:linear-gradient(145deg,#fff8db,#f0e8ff);padding:24px;border-radius:22px}.big{font-size:38px}.stars{font-size:30px;color:#d99b00;letter-spacing:5px}
+footer{text-align:center;color:#827596;font-size:12px;padding:18px}
+@media(min-width:600px){main{padding-top:26px}.brand{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div class="brand">🐯 Suku Kata Adventure</div><div class="pill">DEMO WEB</div></div><div class="stats"><div class="stat"><b id="points">120</b><small>⭐ Mata</small></div><div class="stat"><b id="profile">Aiman</b><small>👧 Profil aktif</small></div></div></div></header>
+<nav><button class="active" data-tab="map">🗺️ Peta</button><button data-tab="play">✏️ Main</button><button data-tab="rank">🏆 Ranking</button><button data-tab="score">🎉 Markah</button></nav>
+<main><div class="panel">
+<section id="map" class="screen"><h1>Pengembaraan Saya</h1><p class="muted">Pilih misi dan kumpulkan bintang!</p>
+<div class="world"><h2>🌳 Hutan Suku Kata</h2><div class="muted">Kemajuan dunia</div><div class="progress"><span></span></div><div class="path"><button class="node done" onclick="show('play')">⭐ LEVEL 1<br><small>Misi Suku Kata</small></button><div>⬇️</div><button class="node" onclick="show('play')">⭐ LEVEL 2<br><small>Cabaran Perkataan</small></button><div>⬇️</div><div class="node lock">🔒 LEVEL 3</div></div></div>
+<div class="world" style="background:#e6efff"><h2>🏝️ Pulau Perkataan</h2><p class="muted">Selesaikan Hutan Suku Kata untuk membuka dunia ini.</p>🔒 Dunia terkunci</div>
+<div class="world" style="background:#fce9f0"><h2>🏰 Istana Bahasa</h2><p class="muted">Pengembaraan seterusnya menanti!</p>🔒 Dunia terkunci</div>
+</section>
+<section id="play" class="screen" hidden><h1>Misi Membina Perkataan</h1><p class="muted" id="qcount">Soalan 1 daripada 5 · Drag & Drop</p><div class="progress"><span id="qbar" style="width:20%"></span></div><div class="card" style="text-align:center"><div class="big">👕</div><h2>Susun suku kata untuk membina perkataan.</h2><div class="answer" id="answer">Letak suku kata di sini</div><div class="tiles"><button class="tile" onclick="add('ju')">ju</button><button class="tile" onclick="add('ba')">ba</button></div><div id="feedback"></div><div class="actions"><button class="secondary" onclick="resetAnswer()">Reset</button><button onclick="checkAnswer()">Semak jawapan</button></div></div><p class="muted">Demo interaktif: pilih kad suku kata untuk menyusun jawapan. Level penuh mempunyai 5 soalan.</p></section>
+<section id="rank" class="screen" hidden><h1>🏆 Ranking Pemain</h1><p class="muted">Contoh ranking pada peranti ini.</p><div class="card"><div class="rank">🥇 🦁 <b>Aiman</b><strong>120 ⭐</strong></div><div class="rank">🥈 🐰 <b>Sara</b><strong>105 ⭐</strong></div><div class="rank">🥉 🐻 <b>Adam</b><strong>85 ⭐</strong></div><div class="rank">4️⃣ 🐼 <b>Mia</b><strong>60 ⭐</strong></div></div></section>
+<section id="score" class="screen" hidden><div class="result"><div class="big">🎊 🏆 🎊</div><h1>Tahniah!</h1><p>Kamu berjaya menamatkan misi.</p><div class="stars">⭐⭐⭐</div><h2>5 / 5 jawapan betul</h2><h2>+50 mata</h2><p class="muted">Teruskan pengembaraan dan kumpulkan lebih banyak bintang!</p><button onclick="show('map')">Kembali ke Peta 🗺️</button></div></section>
+</div></main><footer>Suku Kata Adventure · Konsep demo pendidikan · Bukan produk rasmi KPM</footer>
+<script>
+let chosen=[],points=120;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function render(){document.getElementById('answer').textContent=chosen.length?chosen.join(' - '):'Letak suku kata di sini'}
+function add(x){if(chosen.length<2&&!chosen.includes(x)){chosen.push(x);render();document.getElementById('feedback').innerHTML=''}}
+function resetAnswer(){chosen=[];render();document.getElementById('feedback').innerHTML=''}
+function checkAnswer(){let f=document.getElementById('feedback');if(chosen.join('')==='baju'){f.innerHTML='<div class="notice">🎉 Bagus! Kamu berjaya membina perkataan BAJU.</div>';points+=10;document.getElementById('points').textContent=points}else{f.innerHTML='<div class="notice bad">Cuba lagi. Petunjuk: BA dahulu, kemudian JU.</div>'}}
+</script>
+</body></html>
